@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfect Muscle Synergy – The Real Gut Doctor</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f5f4f0;
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+
+    .page { max-width: 480px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+    /* HERO */
+    .hero {
+      background: #1a1a2e;
+      border-radius: 20px;
+      padding: 2.5rem 1.75rem 2rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(83,74,183,0.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; right: -40px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(175,169,236,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #9F99F0;
+      margin-bottom: 1rem;
+    }
+    .hero-headline {
+      font-family: 'DM Serif Display', serif;
+      font-size: 32px;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero-headline span { color: #AFA9EC; }
+    .hero-sub {
+      font-size: 14px;
+      color: #a0a0b8;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(175,169,236,0.12);
+      border: 1px solid rgba(83,74,183,0.5);
+      border-radius: 30px;
+      padding: 6px 16px;
+      font-size: 12px;
+      color: #AFA9EC;
+      margin-bottom: 1.75rem;
+    }
+    .hero-badge svg { width: 12px; height: 12px; flex-shrink: 0; }
+    .hero-cta {
+      display: block;
+      background: #534AB7;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-cta:hover { background: #7F77DD; }
+    .hero-cta:active { transform: scale(0.98); }
+    .price-note {
+      font-size: 12px;
+      color: #6b6b88;
+      margin-top: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* PRODUCT CARD */
+    .product-card {
+      background: #fff;
+      border: 1px solid #e8e6e0;
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .product-circle {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: #EEEDFE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 38px;
+    }
+    .product-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: #1a1a2e;
+      margin-bottom: 0.25rem;
+    }
+    .product-meta { font-size: 13px; color: #888; }
+
+    /* PROBLEM SECTION */
+    .section {
+      background: #fff;
+      border: 1px solid #e8e6e0;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b0a8e0;
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      color: #1a1a2e;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+    }
+    .section-body {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.75;
+    }
+
+    /* BENEFITS GRID */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+    .benefit-card {
+      background: #fff;
+      border: 1px solid #e8e6e0;
+      border-radius: 14px;
+      padding: 1rem;
+    }
+    .benefit-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: #EEEDFE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .benefit-icon svg { width: 16px; height: 16px; }
+    .benefit-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1a1a2e;
+      margin-bottom: 5px;
+    }
+    .benefit-desc { font-size: 12px; color: #777; line-height: 1.55; }
+
+    /* SOCIAL PROOF */
+    .social-proof {
+      background: #f0effe;
+      border: 1px solid #d4d0f5;
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .stars { color: #EF9F27; font-size: 15px; margin-bottom: 0.6rem; }
+    .quote {
+      font-size: 14px;
+      color: #3a3560;
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 0.75rem;
+    }
+    .reviewer { font-size: 12px; color: #7a72c0; }
+
+    /* DOCTOR STRIP */
+    .doctor-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fff;
+      border: 1px solid #e8e6e0;
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .doc-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: #EEEDFE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: #534AB7;
+      flex-shrink: 0;
+    }
+    .doc-name { font-size: 14px; font-weight: 500; color: #1a1a2e; margin-bottom: 3px; }
+    .doc-text { font-size: 12px; color: #777; line-height: 1.5; }
+
+    /* INGREDIENTS */
+    .ingredients {
+      background: #fff;
+      border: 1px solid #e8e6e0;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .ingredient-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0ede8;
+    }
+    .ingredient-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .ingredient-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #534AB7;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+    .ingredient-name { font-size: 13px; font-weight: 500; color: #1a1a2e; margin-bottom: 2px; }
+    .ingredient-desc { font-size: 12px; color: #777; line-height: 1.5; }
+
+    /* PRICING */
+    .pricing {
+      background: #fff;
+      border: 2px solid #534AB7;
+      border-radius: 20px;
+      padding: 1.75rem 1.5rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .pricing-badge {
+      display: inline-block;
+      background: #EEEDFE;
+      color: #534AB7;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 30px;
+      margin-bottom: 1rem;
+    }
+    .pricing-price {
+      font-family: 'DM Serif Display', serif;
+      font-size: 48px;
+      color: #1a1a2e;
+      line-height: 1;
+    }
+    .pricing-currency { font-size: 22px; vertical-align: super; }
+    .pricing-per { font-size: 13px; color: #888; margin-bottom: 1.5rem; margin-top: 0.25rem; }
+    .pricing-features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 1.5rem;
+      border-top: 1px solid #f0ede8;
+      padding-top: 1rem;
+    }
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: #555;
+      padding: 7px 0;
+      border-bottom: 1px solid #f5f3f0;
+    }
+    .pricing-features li:last-child { border-bottom: none; }
+    .check {
+      color: #1D9E75;
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .buy-btn {
+      display: block;
+      background: #534AB7;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .buy-btn:hover { background: #7F77DD; }
+    .buy-btn:active { transform: scale(0.98); }
+    .guarantee { font-size: 12px; color: #aaa; margin-top: 0.75rem; }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #bbb;
+      margin-top: 2rem;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">The Real Gut Doctor</div>
+    <h1 class="hero-headline">Fuel your muscles.<br><span>Sharpen your mind.</span></h1>
+    <p class="hero-sub">Pure creatine monohydrate — clinically studied to support muscle performance, lean mass, and cognitive function at any age.</p>
+    <div class="hero-badge">
+      <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#AFA9EC" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#AFA9EC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Approved by Jeffrey Mark, M.D.
+    </div>
+    <a href="#buy" class="hero-cta">Get Perfect Muscle Synergy</a>
+    <p class="price-note">$49.99 · Free shipping on orders over $75</p>
+  </div>
+
+  <!-- PRODUCT CARD -->
+  <div class="product-card">
+    <div class="product-circle">💪</div>
+    <div class="product-name">Perfect Muscle Synergy</div>
+    <div class="product-meta">450g · Dietary Supplement · Bottled in USA since 1998</div>
+  </div>
+
+  <!-- PROBLEM -->
+  <div class="section">
+    <div class="section-eyebrow">The problem</div>
+    <div class="section-title">After 40, your muscles and energy naturally decline — unless you act.</div>
+    <p class="section-body">Your body metabolizes 1–2% of stored creatine every day. Over time this means less energy for muscles and brain cells. Most people don't notice until they feel weaker, slower, or mentally foggy.</p>
+  </div>
+
+  <!-- BENEFITS -->
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2" stroke-linecap="round"><path d="M6 4v16M18 4v16M6 12h12"/></svg>
+      </div>
+      <div class="benefit-title">Muscle performance</div>
+      <div class="benefit-desc">Boosts ATP so muscles contract stronger and recover faster</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <div class="benefit-title">Cognitive support</div>
+      <div class="benefit-desc">May improve memory, focus, and processing speed</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2" stroke-linecap="round"><path d="M12 2C8 2 5 6 5 10c0 5 7 12 7 12s7-7 7-12c0-4-3-8-7-8z"/></svg>
+      </div>
+      <div class="benefit-title">Lean muscle mass</div>
+      <div class="benefit-desc">Supports lean body composition especially with exercise</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="benefit-title">All ages and levels</div>
+      <div class="benefit-desc">Works for athletes, older adults, and everyone in between</div>
+    </div>
+  </div>
+
+  <!-- SOCIAL PROOF -->
+  <div class="social-proof">
+    <div class="stars">★★★★★</div>
+    <p class="quote">"I've been taking this for over a year and the difference in my energy and strength is real. My doctor was even impressed by the ingredients."</p>
+    <div class="reviewer">— Verified patient, San Ramon CA</div>
+  </div>
+
+  <!-- DOCTOR -->
+  <div class="doctor-strip">
+    <div class="doc-avatar">JM</div>
+    <div>
+      <div class="doc-name">Jeffrey Mark, M.D.</div>
+      <div class="doc-text">Quintuple board-certified physician. 20+ years resolving complex gut, hormonal and metabolic conditions.</div>
+    </div>
+  </div>
+
+  <!-- INGREDIENTS -->
+  <div class="ingredients">
+    <div class="section-eyebrow" style="margin-bottom:0.75rem;">What's inside</div>
+    <div class="ingredient-row">
+      <div class="ingredient-dot"></div>
+      <div>
+        <div class="ingredient-name">Pure Creatine Monohydrate</div>
+        <div class="ingredient-desc">The most studied form of creatine. Replenishes cellular energy by recycling ADP back into ATP — your body's primary fuel source.</div>
+      </div>
+    </div>
+    <div class="ingredient-row">
+      <div class="ingredient-dot"></div>
+      <div>
+        <div class="ingredient-name">No fillers or artificial ingredients</div>
+        <div class="ingredient-desc">Pharmaceutical-grade quality. Clean, pure, and effective.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="pricing" id="buy">
+    <div class="pricing-badge">Perfect Muscle Synergy</div>
+    <div class="pricing-price"><span class="pricing-currency">$</span>49.99</div>
+    <div class="pricing-per">per bottle · 450g (15.87 oz)</div>
+    <ul class="pricing-features">
+      <li><span class="check">✓</span> Pure creatine monohydrate — no fillers</li>
+      <li><span class="check">✓</span> Pharmaceutical-grade quality standard</li>
+      <li><span class="check">✓</span> Clinically studied dosage</li>
+      <li><span class="check">✓</span> Gluten-free, no artificial ingredients</li>
+      <li><span class="check">✓</span> Approved by Dr. Jeffrey Mark, M.D.</li>
+      <li><span class="check">✓</span> Bottled in the USA since 1998</li>
+    </ul>
+    <a href="https://the-real-gut-doctor.myshopify.com/products/perfect-muscle-synergy" class="buy-btn">Add to Cart — $49.99</a>
+    <p class="guarantee">30-day satisfaction guarantee · Secure checkout</p>
+  </div>
+
+  <div class="footer">
+    <p>© The Real Gut Doctor · Jeffrey Mark, M.D.</p>
+    <p>These statements have not been evaluated by the Food and Drug Administration.</p>
+    <p>This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
+  </div>
+
+</div>
+</body>
+</html>
